@@ -11,7 +11,7 @@ cmake -S nscouette_c -B nscouette_c/build -DCMAKE_BUILD_TYPE=Release
 cmake --build nscouette_c/build --parallel 1
 ```
 
-The executable is `nscouette_c/build/nsCouette`. For HDF5/XDMF, configure a separate `nscouette_c/build-hdf5` directory with `-DHDF5IO=ON`. If CMake cannot find the LP64 libraries, pass `-DNSCOUETTE_LAPACK_LIBRARIES='/path/to/liblapack.so.3;/path/to/libblas.so.3'` at configure time. The existing Makefile also works. Use `make -C nscouette_c BUILD_DIR=build-make` for a separate Make build.
+The executable is `nscouette_c/build/nsCouette`. For HDF5/XDMF, configure a separate `nscouette_c/build-hdf5` directory with `-DHDF5IO=ON`. On Linux, CMake also searches for the versioned LP64 runtime libraries `liblapack.so.3` and `libblas.so.3`. Use `-DNSCOUETTE_LAPACK_LIBRARIES='/path/to/liblapack.so.3;/path/to/libblas.so.3'` to specify another installation. The existing Makefile also works. Use `make -C nscouette_c BUILD_DIR=build-make` for a separate Make build.
 
 ## Run `tc0042`
 

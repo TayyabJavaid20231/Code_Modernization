@@ -11,9 +11,9 @@ cmake -S nscouette_modern -B nscouette_modern/build -DCMAKE_BUILD_TYPE=Release
 cmake --build nscouette_modern/build --parallel 1
 ```
 
-The build produces `nscouette_modern/build/nsCouette` and `nscouette_modern/build/libnscouette.a`. With a separate Kokkos prefix, pass `-DCMAKE_PREFIX_PATH=/path/to/kokkos`. Use `-DCMAKE_CXX_COMPILER=mpicxx` to select the MPI compiler wrapper if needed. When only versioned LAPACK/BLAS libraries are installed, pass `-DNSCOUETTE_LAPACK_LIBRARIES='/path/to/liblapack.so.3;/path/to/libblas.so.3'`. Install the HDF5 C development libraries and configure `nscouette_modern/build-hdf5` with `-DHDF5IO=ON` for snapshots.
+The build produces `nscouette_modern/build/nsCouette` and `nscouette_modern/build/libnscouette.a`. With a separate Kokkos prefix, pass `-DCMAKE_PREFIX_PATH=/path/to/kokkos`. Use `-DCMAKE_CXX_COMPILER=mpicxx` to select the MPI compiler wrapper if needed. On Linux, CMake also searches for the versioned LP64 runtime libraries `liblapack.so.3` and `libblas.so.3`. Use `-DNSCOUETTE_LAPACK_LIBRARIES='/path/to/liblapack.so.3;/path/to/libblas.so.3'` to specify another installation. Install the HDF5 C development libraries and configure `nscouette_modern/build-hdf5` with `-DHDF5IO=ON` for snapshots.
 
-This VM uses `-DNSCOUETTE_LAPACK_LIBRARIES='/usr/lib/aarch64-linux-gnu/liblapack.so.3;/usr/lib/aarch64-linux-gnu/libblas.so.3'`. The tested snapshot configuration also sets `-DHDF5_C_COMPILER_EXECUTABLE=/usr/bin/h5pcc`.
+The tested snapshot configuration on this VM sets `-DHDF5_C_COMPILER_EXECUTABLE=/usr/bin/h5pcc`.
 
 ## Run `tc0042`
 
