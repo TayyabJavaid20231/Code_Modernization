@@ -3,7 +3,7 @@
  * Copyright (C) 2019 Marc Avila, Bjoern Hof, Jose Manuel Lopez, Markus Rampp,
  * Liang Shi, Alberto Vela-Martin, Daniel Feldmann.
  * SPDX-License-Identifier: GPL-3.0-or-later
- * See ../nscouette/License.txt for the license and warranty terms.
+ * See ../../nscouette/License.txt for the license and warranty terms.
  */
 
 #include "fd_init.h"

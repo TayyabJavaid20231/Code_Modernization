@@ -1,6 +1,6 @@
 # nsCouette C++20 migration status
 
-The primary reference is the serial C11 source and test snapshot recorded in [reference.sha256](reference.sha256) before porting. Verify it from the workspace with `(cd nscouette_c && sha256sum -c ../nscouette_cpp/reference.sha256)`. The secondary reference is the original Fortran at `353b87d6c96f14ac874e57bf5ef38d10ced0a38b`. The local tutorial input already has edits. The Fortran checks use the source modules and generated test inputs. See [the C11 record](../nscouette_c/state.md) for the original tolerances, commands, and known differences from Fortran.
+The primary reference is the serial C11 source and test snapshot recorded in [reference.sha256](reference.sha256) before porting. The manifest records the current source and header locations and accounts for layout-related edits to license paths, build rules, and test launchers. Verify it from the workspace with `(cd nscouette_c && sha256sum -c ../nscouette_cpp/reference.sha256)`. The secondary reference is the original Fortran at `353b87d6c96f14ac874e57bf5ef38d10ced0a38b`. The local tutorial input already has edits. The Fortran checks use the source modules and generated test inputs. See [the C11 record](../nscouette_c/state.md) for the original tolerances, commands, and known differences from Fortran.
 
 Reference and port host is AArch64 Linux with GCC/G++ 13.3.0, Clang/Clang++ 18.1.3, GNU Fortran 13.3.0, FFTW 3.3.10, system LP64 LAPACK/BLAS 3.12.0, and HDF5 1.10.10. Use `-ffp-contract=off` throughout, `-O0` for the standalone reference checks, and `-O2 -Werror` for normal compiler builds. The host needs `LAPACK_LIBS='-l:liblapack.so.3 -l:libblas.so.3'`. Use one build job and allow 20 seconds between larger build and verification batches.
 
@@ -51,7 +51,7 @@ sh nscouette_cpp/tests/check_fd.sh
 sh nscouette_cpp/tests/check_units.sh "$c_build" "$cpp_build"
 python3 nscouette_c/tests/compare_solver.py "$c_build/nsCouette" "$cpp_build/nsCouette"
 
-g++ -std=c++20 -I nscouette_cpp nscouette_cpp/tests/test_consumer.cpp \
+g++ -std=c++20 -I nscouette_cpp/include nscouette_cpp/tests/test_consumer.cpp \
     "$cpp_build/libnscouette.a" -lfftw3 $LAPACK_LIBS -o "$cpp_build/consumer"
 input="$PWD/nscouette/input_nsCouette"
 mkdir "$cpp_build/consumer-run"

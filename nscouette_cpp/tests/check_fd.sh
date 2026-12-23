@@ -12,8 +12,8 @@ if [ "${WITH_FORTRAN:-no}" = yes ]; then
     set -- -DCHECK_FORTRAN mod_fdInit.o fd_reference.o -lgfortran
 fi
 "${CC:-cc}" -std=c11 -O0 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off \
-    -c "$port/../nscouette_c/fd_init.c" -o fd_c11.o
+    -I"$port/../nscouette_c/include" -c "$port/../nscouette_c/src/fd_init.c" -o fd_c11.o
 "${CXX:-c++}" -std=c++20 -O0 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off \
-    ${SANITIZER_FLAGS:-} -I"$port" "$port/fd_init.cpp" "$port/tests/test_fd_init.cpp" \
+    ${SANITIZER_FLAGS:-} -I"$port/include" "$port/src/fd_init.cpp" "$port/tests/test_fd_init.cpp" \
     fd_c11.o "$@" -o check_fd
 ./check_fd

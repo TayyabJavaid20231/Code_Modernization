@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Pass the output directories from build_fortran_reference.sh and the C++ make.
+# Pass the output directories of the Fortran reference and the C++ build.
 port=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 reference=$(CDPATH= cd -- "$1" && pwd)
 cpp_build=$(CDPATH= cd -- "$2" && pwd)
@@ -18,7 +18,7 @@ for module in mod_timeStep mod_nonlinear mod_fdInit mod_inOut mod_myMpi mod_vars
 done
 for unit in fields solver_units; do
     "${CXX:-c++}" -std=c++20 -O0 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off \
-        -I"$port" -c "$port/tests/test_$unit.cpp"
+        -I"$port/include" -c "$port/tests/test_$unit.cpp"
     "${FC:-mpifort}" -o "$unit" "test_$unit.o" "${unit}_reference.o" "$@" \
         "$cpp_build/libnscouette.a" -lstdc++ -lfftw3 ${LAPACK_LIBS:--llapack -lblas} -lm
     "./$unit"

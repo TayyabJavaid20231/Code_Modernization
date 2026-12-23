@@ -26,8 +26,8 @@ $(LIBRARY): $(LIB_OBJECTS)
 $(BUILD_DIR)/nsCouette: $(BUILD_DIR)/main.o $(LIBRARY)
 	$(CXX) $(LDFLAGS) -o $@ $^ $(FFTW_LIBS) $(LAPACK_LIBS) $(HDF5_LIBS) -lm $(LDLIBS)
 
-$(BUILD_DIR)/%.o: %.cpp | $(BUILD_DIR)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic -ffp-contract=off -MMD -MP -c $< -o $@
+$(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)
+	$(CXX) $(CPPFLAGS) -Iinclude $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic -ffp-contract=off -MMD -MP -c $< -o $@
 
 $(BUILD_DIR):
 	mkdir -p $@
