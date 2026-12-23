@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.22)
+project(nsCouetteModern LANGUAGES C CXX)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(HDF5IO "Write HDF5/XDMF snapshots on rank zero" OFF)
+set(MPI_CXX_SKIP_MPICXX ON)
+find_package(MPI REQUIRED COMPONENTS CXX)
+find_package(Kokkos CONFIG REQUIRED)
+if(Kokkos_VERSION VERSION_LESS 4)
+    message(FATAL_ERROR "Kokkos 4 or newer is required")
+endif()
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(FFTW REQUIRED IMPORTED_TARGET fftw3)
+set(NSCOUETTE_LAPACK_LIBRARIES "" CACHE STRING "Override the LP64 LAPACK/BLAS libraries")
+if(NSCOUETTE_LAPACK_LIBRARIES)
+    set(lapack ${NSCOUETTE_LAPACK_LIBRARIES})
+else()
+    set(BLA_SIZEOF_INTEGER 4)
+    find_package(LAPACK REQUIRED)
+    set(lapack LAPACK::LAPACK)
+endif()
+
+add_library(nscouette STATIC
+    src/checkpoint.cpp src/control.cpp src/diagnostics.cpp src/distribution.cpp
+    src/fd_init.cpp src/fft.cpp src/fields.cpp src/initial.cpp src/nonlinear.cpp
+    src/params.cpp src/snapshot.cpp src/solver.cpp src/step.cpp)
+target_compile_features(nscouette PUBLIC cxx_std_20)
+target_include_directories(nscouette PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(nscouette PUBLIC MPI::MPI_CXX Kokkos::kokkos PRIVATE PkgConfig::FFTW ${lapack})
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(nscouette PRIVATE -Wall -Wextra -Wpedantic -ffp-contract=off)
+endif()
+if(HDF5IO)
+    find_package(HDF5 REQUIRED COMPONENTS C)
+    target_compile_definitions(nscouette PRIVATE HDF5IO)
+    target_link_libraries(nscouette PRIVATE HDF5::HDF5)
+endif()
+
+add_executable(nsCouette src/main.cpp)
+target_link_libraries(nsCouette PRIVATE nscouette)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(test_distribution tests/test_distribution.cpp)
+    add_executable(compare_stages tests/compare_stages.cpp)
+    target_link_libraries(compare_stages PRIVATE nscouette)
+    target_link_libraries(test_distribution PRIVATE nscouette)
+    foreach(ranks IN ITEMS 1 4 6)
+        add_test(NAME distribution_${ranks}
+            COMMAND "${MPIEXEC_EXECUTABLE}" "${MPIEXEC_NUMPROC_FLAG}" "${ranks}"
+                    ${MPIEXEC_PREFLAGS} $<TARGET_FILE:test_distribution> ${MPIEXEC_POSTFLAGS}
+                    --kokkos-num-threads=1)
+        set_tests_properties(distribution_${ranks} PROPERTIES PROCESSORS ${ranks} TIMEOUT 30)
+    endforeach()
+endif()

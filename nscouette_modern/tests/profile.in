@@ -1,0 +1,22 @@
+&parameters_grid
+ m_r=65, m_th=21, m_z0=24, k_th0=1.5, k_z0=2.2, eta=0.5, alpha=0.35
+/
+&parameters_physics
+ re_i=40.0, re_o=-10.0
+/
+&parameters_timestep
+ numsteps=35, init_dt=1e-4, variable_dt=.false., maxdt=0.01, courant=0.25
+/
+&parameters_output
+ dn_coeff=0, dn_ke=0, dn_nu=0, dn_hdf5=0, dn_prbs=0, print_time_screen=1,
+ fbase_ic='test', prl_th=0.0,0.2,0.4,0.6,0.8,1.0, prl_z=1.0,0.8,0.6,0.4,0.2,0.0,
+ prl_r=0.0,0.12,0.38,0.53,0.78,1.0
+/
+&parameters_control
+ restart=0, runtime=300
+/
+&parameters_initialcondition
+ ic_tcbf=.true., ic_pert=.true.,
+ ic_p(1,1)=0.01, ic_p(2,1)=1, ic_p(3,1)=2,
+ ic_p(1,2)=0.005, ic_p(2,2)=2, ic_p(3,2)=0
+/
