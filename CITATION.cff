@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the original nsCouette repository as below."
+authors:
+  - family-names: Lopez
+    given-names: Jose Manuel
+  - family-names: Feldmann
+    given-names: Daniel
+  - family-names: Rampp
+    given-names: Markus
+  - family-names: Vela-Martin
+    given-names: Alberto
+  - family-names: Shi
+    given-names: Liang
+  - family-names: Avila
+    given-names: Marc
+title: "nsCouette: A high-performance code for direct numerical simulations of turbulent Taylor-Couette flow"
+repository-code: "https://github.com/dfeldmann/nsCouette"
